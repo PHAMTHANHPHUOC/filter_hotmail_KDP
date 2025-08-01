@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <title>Quản lý Profile</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='src/assets/main.css') }}"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="header">
+        <div class="left">
+          <img
+            src="{{ url_for('static', path='publish/logout.png') }}"
+            alt="Logout"
+            onclick="logoutEvent()"
+          />
+
+          <div class="divider"></div>
+          <img
+            src="{{ url_for('static', path='publish/setting.png') }}"
+            alt="Setting"
+            onclick="settingEvent()"
+          />
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="container-fluid">
+        <!-- Search Section -->
+        <div class="row mb-3">
+          <div class="col">
+            <div class="card">
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Profile ID</label>
+                    <textarea
+                      id="searchProfileId"
+                      rows="2"
+                      class="form-control"
+                    ></textarea>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Profile Name</label>
+                    <textarea
+                      id="searchProfileName"
+                      rows="2"
+                      class="form-control"
+                    ></textarea>
+                  </div>
+                  <div class="col-md-2">
+                    <label class="form-label">Status</label>
+                    <select id="selectProfile" class="form-select">
+                      <!-- <option value="" selected>-------------------</option>
+                      <option value="locked">locked</option>
+                      <option value="terminated">terminated</option>
+                      <option value="closed">closed</option> -->
+                    </select>
+                    <img src="" alt="" />
+                  </div>
+                  <div class="col-md-2">
+                    <label class="form-label">Date Die</label>
+                        <div class="date-picker-container">
+                          <input type="text" id="dateRangeInput" class="form-control" placeholder="Select date range" readonly>
+                          <div id="dateRangePicker" class="date-range-picker" style="display: none;">
+                            <div class="date-picker-header">
+                              <div class="date-inputs">
+                                <div class="date-input-group">
+                                  <label>Start Date</label>
+                                  <input type="text" id="startDate" class="form-control" placeholder="MM/DD/YYYY">
+                                                                 <div class="time-inputs">
+                                 <div class="time-picker">
+                                   <div class="time-display" id="startTimeDisplay">0 : 00</div>
+                                   <div class="time-dropdown" id="startTimeDropdown" style="display: none;">
+                                     <div class="time-section">
+                                       <div class="time-label">Hour</div>
+                                       <div class="time-numbers" id="startHourNumbers">
+                                         <span class="time-number" data-value="0">0</span>
+                                         <span class="time-number" data-value="1">1</span>
+                                         <span class="time-number" data-value="2">2</span>
+                                         <span class="time-number" data-value="3">3</span>
+                                         <span class="time-number" data-value="4">4</span>
+                                         <span class="time-number" data-value="5">5</span>
+                                         <span class="time-number" data-value="6">6</span>
+                                         <span class="time-number" data-value="7">7</span>
+                                         <span class="time-number" data-value="8">8</span>
+                                         <span class="time-number" data-value="9">9</span>
+                                         <span class="time-number" data-value="10">10</span>
+                                         <span class="time-number" data-value="11">11</span>
+                                         <span class="time-number" data-value="12">12</span>
+                                         <span class="time-number" data-value="13">13</span>
+                                         <span class="time-number" data-value="14">14</span>
+                                         <span class="time-number" data-value="15">15</span>
+                                         <span class="time-number" data-value="16">16</span>
+                                         <span class="time-number" data-value="17">17</span>
+                                         <span class="time-number" data-value="18">18</span>
+                                         <span class="time-number" data-value="19">19</span>
+                                         <span class="time-number" data-value="20">20</span>
+                                         <span class="time-number" data-value="21">21</span>
+                                         <span class="time-number" data-value="22">22</span>
+                                         <span class="time-number" data-value="23">23</span>
+                                       </div>
+                                     </div>
+                                     <div class="time-section">
+                                       <div class="time-label">Minute</div>
+                                       <div class="time-numbers" id="startMinuteNumbers">
+                                         <span class="time-number" data-value="00">00</span>
+                                         <span class="time-number" data-value="15">15</span>
+                                         <span class="time-number" data-value="30">30</span>
+                                         <span class="time-number" data-value="45">45</span>
+                                       </div>
+                                     </div>
+                                   </div>
+                                 </div>
+                               </div>
+                                </div>
+                                <div class="date-input-group">
+                                  <label>End Date</label>
+                                  <input type="text" id="endDate" class="form-control" placeholder="MM/DD/YYYY">
+                                                                 <div class="time-inputs">
+                                 <div class="time-picker">
+                                   <div class="time-display" id="endTimeDisplay">23 : 59</div>
+                                   <div class="time-dropdown" id="endTimeDropdown" style="display: none;">
+                                     <div class="time-section">
+                                       <div class="time-label">Hour</div>
+                                       <div class="time-numbers" id="endHourNumbers">
+                                         <span class="time-number" data-value="0">0</span>
+                                         <span class="time-number" data-value="1">1</span>
+                                         <span class="time-number" data-value="2">2</span>
+                                         <span class="time-number" data-value="3">3</span>
+                                         <span class="time-number" data-value="4">4</span>
+                                         <span class="time-number" data-value="5">5</span>
+                                         <span class="time-number" data-value="6">6</span>
+                                         <span class="time-number" data-value="7">7</span>
+                                         <span class="time-number" data-value="8">8</span>
+                                         <span class="time-number" data-value="9">9</span>
+                                         <span class="time-number" data-value="10">10</span>
+                                         <span class="time-number" data-value="11">11</span>
+                                         <span class="time-number" data-value="12">12</span>
+                                         <span class="time-number" data-value="13">13</span>
+                                         <span class="time-number" data-value="14">14</span>
+                                         <span class="time-number" data-value="15">15</span>
+                                         <span class="time-number" data-value="16">16</span>
+                                         <span class="time-number" data-value="17">17</span>
+                                         <span class="time-number" data-value="18">18</span>
+                                         <span class="time-number" data-value="19">19</span>
+                                         <span class="time-number" data-value="20">20</span>
+                                         <span class="time-number" data-value="21">21</span>
+                                         <span class="time-number" data-value="22">22</span>
+                                         <span class="time-number" data-value="23">23</span>
+                                       </div>
+                                     </div>
+                                     <div class="time-section">
+                                       <div class="time-label">Minute</div>
+                                       <div class="time-numbers" id="endMinuteNumbers">
+                                         <span class="time-number" data-value="00">00</span>
+                                         <span class="time-number" data-value="15">15</span>
+                                         <span class="time-number" data-value="30">30</span>
+                                         <span class="time-number" data-value="45">45</span>
+                                         <span class="time-number" data-value="59">59</span>
+                                       </div>
+                                     </div>
+                                   </div>
+                                 </div>
+                               </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="date-picker-body">
+                              <div class="preset-ranges">
+                                <button class="preset-btn" data-range="today">Today</button>
+                                <button class="preset-btn" data-range="yesterday">Yesterday</button>
+                                <button class="preset-btn" data-range="last7days">Last 7 Days</button>
+                                <button class="preset-btn" data-range="last15days">Last 15 Days</button>
+                                <button class="preset-btn" data-range="last30days">Last 30 Days</button>
+                                <button class="preset-btn" data-range="thisMonth">This Month</button>
+                                <button class="preset-btn" data-range="lastMonth">Last Month</button>
+                                <button class="preset-btn active" data-range="custom">Custom Range</button>
+                                <div class="date-picker-actions">
+                                  <button id="applyDateRange" class="btn btn-success btn-sm">Apply</button>
+                                  <button id="clearDateRange" class="btn btn-secondary btn-sm">Clear</button>
+                                </div>
+                              </div>
+                              <div class="calendar-container">
+                                <div class="calendar">
+                                  <div class="calendar-header">
+                                    <button class="calendar-nav" id="prevMonth">&lt;</button>
+                                    <span id="currentMonth">July 2025</span>
+                                    <button class="calendar-nav" id="nextMonth">&gt;</button>
+                                  </div>
+                                  <div class="calendar-body" id="calendarBody">
+                                    <!-- Calendar will be generated by JavaScript -->
+                                  </div>
+                                </div>
+                                <div class="calendar">
+                                  <div class="calendar-header">
+                                    <button class="calendar-nav" id="prevMonth2">&lt;</button>
+                                    <span id="currentMonth2">August 2025</span>
+                                    <button class="calendar-nav" id="nextMonth2">&gt;</button>
+                                  </div>
+                                  <div class="calendar-body" id="calendarBody2">
+                                    <!-- Calendar will be generated by JavaScript -->
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col">
+                    <button id="btnSearch" class="btn btn-primary me-2">
+                      Filter
+                    </button>
+                    <button id="btnClear" class="btn btn-secondary me-2">
+                      Clear
+                    </button>
+                    <button id="btnRefresh" class="btn btn-success me-2">
+                      Refresh
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="summary-bar">
+          <div class="d-flex">
+            <div class="ms-auto d-flex" id="summary-bar-dynamic"></div>
+          </div>
+        </div>
+        <!-- Data Table -->
+        <div class="row">
+          <div class="col">
+            <div class="table-responsive">
+              <table
+                class="table table-striped table-bordered table-hover table-sm"
+              >
+                <thead class="table-light">
+                  <tr>
+                    <th>Profile ID</th>
+                    <th>Profile Name</th>
+                    <th>Email Received Time</th>
+                    <th>Time Check</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="data-table"></tbody>
+              </table>
+            </div>
+            <div id="loading" style="display: none">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="pagination-container">
+        <div id="paginate_page">
+          <ul>
+            <li class="previous">
+              <a href="#" class="big-arrow">&laquo;</a>
+            </li>
+            <li id="paginate_page_item">
+              <button disabled>0</button>
+            </li>
+            <li class="next">
+              <a href="#" class="big-arrow">&raquo;</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/@yaireo/tagify"></script>
+    <script src="{{ url_for('static', path='src/js/main.js') }}"></script>
+  </body>
+</html>
+<script>
+  function logoutEvent() {
+    console.log("User logged out");
+    try {
+      fetch("/logout__action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.logout === "success") {
+            localStorage.removeItem("username");
+            localStorage.removeItem("password");
+            localStorage.removeItem("user");
+            localStorage.removeItem("pass");
+
+            window.location.href = "/";
+          } else {
+            console.error("Đăng xuất thất bại:", data.message);
+          }
+        })
+        .catch((error) => {
+          console.error("Lỗi khi đăng xuất:", error);
+        });
+    } catch (error) {
+      console.error("Lỗi rồi nha pro:", error);
+    }
+  }
+</script>
